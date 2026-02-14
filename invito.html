@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per Martina ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffeef2; /* Sfondo rosa tenue */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #siBtn {
+            background-color: #ff4d6d;
+            color: white;
+            font-weight: bold;
+        }
+
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+            position: relative;
+        }
+
+        #result {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        img {
+            width: 200px;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="quiz">
+            <img src="https://media.tenor.com/VjE3bo1ITUMAAAAj/cute-heart.gif">
+            <h1>Martina, vuoi essere la mia Valentine?</h1>
+            <div class="buttons">
+                <button id="siBtn" onclick="accetta()">SÌ! ❤️</button>
+                <button id="noBtn" onmouseover="scappa()" onclick="scappa()">No</button>
+            </div>
+        </div>
+
+        <div id="result">
+            <img src="https://media.tenor.com/VjE3bo1ITUMAAAAj/cute-heart.gif">
+            <h1 style="color: #ff4d6d;">Sapevo che avresti detto di sì! 🥰✨</h1>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const siBtn = document.getElementById('siBtn');
+        const quiz = document.getElementById('quiz');
+        const result = document.getElementById('result');
+
+        // Funzione per far scappare il tasto No
+        function scappa() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = "absolute";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        // Funzione per l'accettazione
+        function accetta() {
+            quiz.style.display = 'none';
+            result.style.display = 'flex';
+            pioggiaDiCuori();
+        }
+
+        // Crea l'effetto pioggia di cuori
+        function pioggiaDiCuori() {
+            for(let i=0; i<50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    document.body.appendChild(heart);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
